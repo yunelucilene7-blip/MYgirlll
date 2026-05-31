@@ -1,0 +1,116 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background: linear-gradient(135deg,#ffe6f0,#fff5f9);
+  font-family: Arial, sans-serif;
+  padding: 10px;
+}
+
+.scene {
+  width: 90vw;
+  max-width: 350px;
+  height: 90vw;
+  max-height: 500px;
+  perspective: 2200px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 1.4s cubic-bezier(.2,.8,.2,1);
+  animation: float 6s ease-in-out infinite;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,.25);
+  padding: 25px;
+  text-align: center;
+}
+
+.card-front {
+  background: #fff0f6;
+  font-weight: bold;
+}
+
+.card-front h1 {
+  font-size: clamp(20px,6vw,28px);
+  color: #e91e63;
+  margin-bottom: 15px;
+}
+
+.card-front h2 {
+  font-size: clamp(18px,5vw,24px);
+  color: #ff4081;
+}
+
+.card-front .touch {
+  font-size: clamp(12px,4vw,16px);
+  margin-top: 25px;
+  color: #555;
+}
+
+.card-back {
+  background: #fff;
+  transform: rotateY(180deg);
+  padding: 20px;
+}
+
+.inside-text{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.inside-text h1{
+    color:#e91e63;
+    margin-bottom:15px;
+    font-size:clamp(20px,5vw,28px);
+}
+
+.inside-text p{
+    font-size:clamp(13px,3.5vw,17px);
+    line-height:1.5;
+    color:#444;
+    margin-bottom:10px;
+}
+
+.highlight{
+    color:#e91e63;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Animação flutuante */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(1deg); }
+  50% { transform: translateY(0px) rotate(0deg); }
+  75% { transform: translateY(5px) rotate(-1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Responsivo */
+@media (max-width: 400px) {
+  .scene { width: 95vw; height: 95vw; }
+}
